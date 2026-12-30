@@ -47,7 +47,6 @@ class MatriculaRepository {
     }
   }
 
-  /// Combina filtros opcionales de curso, estado, nombre del estudiante y ordenación.
   Future<List<Matricula>> filtrar({
     int? cursoId,
     String? estado,

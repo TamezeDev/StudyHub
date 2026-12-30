@@ -27,11 +27,7 @@ class SupabaseService {
 
   static Future<void> verificarConexion(SupabaseClient cliente) async {
     try {
-      final recibidoOk = await cliente
-          .from('cursos')
-          .select('curso_id')
-          .limit(1);
-      print('Datos de prueba recibidos: $recibidoOk');
+      await cliente.from('cursos').select('curso_id').limit(1);
     } on AuthException catch (e) {
       throw StateError('Fallo de autenticación con Supabase: ${e.message}');
     } on PostgrestException catch (e) {
