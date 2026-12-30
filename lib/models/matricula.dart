@@ -20,12 +20,12 @@ class Matricula extends EntidadAcademica {
     required this._cursoId,
     required this._estudianteId,
     DateTime? fechaMatricula,
-    double? notaFinal,
-    String estado = 'Activa',
-    Curso? curso,
-    Estudiante? estudiante,
-  }) : _fechaMatricula = fechaMatricula ?? DateTime.now(),
-       _estado = estado.trim() {
+    this._notaFinal,
+    this._estado = 'Activa',
+    this._curso,
+    this._estudiante,
+  }) : _fechaMatricula = fechaMatricula ?? DateTime.now() {
+    _estado = _estado.trim();
     validar();
   }
 

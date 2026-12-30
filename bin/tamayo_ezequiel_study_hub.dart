@@ -1,17 +1,30 @@
 import 'dart:io';
 
 import 'package:supabase/supabase.dart';
+import 'package:tamayo_ezequiel_study_hub/menu/menu_principal.dart';
+import 'package:tamayo_ezequiel_study_hub/repositories/curso_repository.dart';
+import 'package:tamayo_ezequiel_study_hub/repositories/estudiante_repository.dart';
+import 'package:tamayo_ezequiel_study_hub/repositories/matricula_repository.dart';
+import 'package:tamayo_ezequiel_study_hub/services/estadisticas_service.dart';
 import 'package:tamayo_ezequiel_study_hub/services/supabase_service.dart';
 
 Future<void> main(List<String> arguments) async {
   SupabaseClient? cliente;
-  print('Prueba de conexión con Supabase');
 
   try {
     cliente = SupabaseService.crearCliente();
     await SupabaseService.verificarConexion(cliente);
+
+    final menu = MenuPrincipal(
+      cursoRepo: CursoRepository(cliente),
+      estudianteRepo: EstudianteRepository(cliente),
+      matriculaRepo: MatriculaRepository(cliente),
+      estadisticasService: EstadisticasService(),
+    );
+
+    await menu.iniciar();
   } on StateError catch (e) {
-    stderr.writeln(e.message);
+    stderr.writeln('Error de configuración/conexión: ${e.message}');
     exitCode = 1;
   } on AuthException catch (e) {
     stderr.writeln('Error de autenticación: ${e.message}');
