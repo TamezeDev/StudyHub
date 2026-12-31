@@ -1,3 +1,4 @@
+import 'package:tamayo_ezequiel_study_hub/menu/menu_clasificacion.dart';
 import 'package:tamayo_ezequiel_study_hub/menu/menu_consultas.dart';
 import 'package:tamayo_ezequiel_study_hub/menu/menu_cursos.dart';
 import 'package:tamayo_ezequiel_study_hub/menu/menu_estudiantes.dart';
@@ -5,7 +6,9 @@ import 'package:tamayo_ezequiel_study_hub/menu/menu_helpers.dart';
 import 'package:tamayo_ezequiel_study_hub/menu/menu_matriculas.dart';
 import 'package:tamayo_ezequiel_study_hub/repositories/curso_repository.dart';
 import 'package:tamayo_ezequiel_study_hub/repositories/estudiante_repository.dart';
+import 'package:tamayo_ezequiel_study_hub/repositories/evaluacion_repository.dart';
 import 'package:tamayo_ezequiel_study_hub/repositories/matricula_repository.dart';
+import 'package:tamayo_ezequiel_study_hub/services/clasificacion_service.dart';
 import 'package:tamayo_ezequiel_study_hub/services/estadisticas_service.dart';
 import 'package:tamayo_ezequiel_study_hub/utils/consola_utils.dart';
 
@@ -19,23 +22,35 @@ class MenuPrincipal {
   final MenuCursos _menuCursos;
   final MenuEstudiantes _menuEstudiantes;
   final MenuConsultas _menuConsultas;
+  final MenuClasificacion _menuClasificacion;
 
   MenuPrincipal({
-    required this._cursoRepo,
-    required this._estudianteRepo,
-    required this._matriculaRepo,
+    required CursoRepository cursoRepo,
+    required EstudianteRepository estudianteRepo,
+    required MatriculaRepository matriculaRepo,
     required this._estadisticasService,
-  }) : _menuMatriculas = MenuMatriculas(
-         cursoRepo: _cursoRepo,
-         estudianteRepo: _estudianteRepo,
-         matriculaRepo: _matriculaRepo,
+    required EvaluacionRepository evaluacionRepo,
+    required ClasificacionService clasificacionService,
+  }) : _cursoRepo = cursoRepo,
+       _estudianteRepo = estudianteRepo,
+       _matriculaRepo = matriculaRepo,
+       _menuMatriculas = MenuMatriculas(
+         cursoRepo: cursoRepo,
+         estudianteRepo: estudianteRepo,
+         matriculaRepo: matriculaRepo,
        ),
-       _menuCursos = MenuCursos(_cursoRepo),
-       _menuEstudiantes = MenuEstudiantes(_estudianteRepo),
+       _menuCursos = MenuCursos(cursoRepo),
+       _menuEstudiantes = MenuEstudiantes(estudianteRepo),
        _menuConsultas = MenuConsultas(
-         cursoRepo: _cursoRepo,
-         estudianteRepo: _estudianteRepo,
-         matriculaRepo: _matriculaRepo,
+         cursoRepo: cursoRepo,
+         estudianteRepo: estudianteRepo,
+         matriculaRepo: matriculaRepo,
+       ),
+       _menuClasificacion = MenuClasificacion(
+         cursoRepo: cursoRepo,
+         matriculaRepo: matriculaRepo,
+         evaluacionRepo: evaluacionRepo,
+         clasificacionService: clasificacionService,
        );
 
   Future<void> iniciar() async {
@@ -49,9 +64,10 @@ class MenuPrincipal {
       print('4. Gestión de estudiantes (CRUD)');
       print('5. Consultas avanzadas');
       print('6. Estadísticas académicas');
+      print('7. Clasificación y medias ponderadas');
       print('0. Salir');
 
-      final opcion = ConsolaUtils.leerOpcionMenu('Elige una opción', 0, 6);
+      final opcion = ConsolaUtils.leerOpcionMenu('Elige una opción', 0, 7);
       switch (opcion) {
         case 1:
           await MenuHelpers.ejecutarAccion(_mostrarPanelInicio);
@@ -65,6 +81,8 @@ class MenuPrincipal {
           await _menuConsultas.mostrar();
         case 6:
           await MenuHelpers.ejecutarAccion(_mostrarEstadisticas);
+        case 7:
+          await _menuClasificacion.mostrar();
         case 0:
           print('Saliendo de StudyHub. ¡Hasta pronto!');
           return;

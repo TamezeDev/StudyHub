@@ -4,7 +4,9 @@ import 'package:supabase/supabase.dart';
 import 'package:tamayo_ezequiel_study_hub/menu/menu_principal.dart';
 import 'package:tamayo_ezequiel_study_hub/repositories/curso_repository.dart';
 import 'package:tamayo_ezequiel_study_hub/repositories/estudiante_repository.dart';
+import 'package:tamayo_ezequiel_study_hub/repositories/evaluacion_repository.dart';
 import 'package:tamayo_ezequiel_study_hub/repositories/matricula_repository.dart';
+import 'package:tamayo_ezequiel_study_hub/services/clasificacion_service.dart';
 import 'package:tamayo_ezequiel_study_hub/services/estadisticas_service.dart';
 import 'package:tamayo_ezequiel_study_hub/services/supabase_service.dart';
 
@@ -16,6 +18,8 @@ Future<void> main(List<String> arguments) async {
     await SupabaseService.verificarConexion(cliente);
 
     final menu = MenuPrincipal(
+      evaluacionRepo: EvaluacionRepository(cliente),
+      clasificacionService: ClasificacionService(),
       cursoRepo: CursoRepository(cliente),
       estudianteRepo: EstudianteRepository(cliente),
       matriculaRepo: MatriculaRepository(cliente),

@@ -4,6 +4,7 @@ import 'package:tamayo_ezequiel_study_hub/models/curso.dart';
 import 'package:tamayo_ezequiel_study_hub/models/estudiante.dart';
 import 'package:tamayo_ezequiel_study_hub/models/matricula.dart';
 import 'package:tamayo_ezequiel_study_hub/utils/consola_utils.dart';
+import 'package:tamayo_ezequiel_study_hub/utils/ponderacion_exception.dart';
 
 class MenuHelpers {
   static Future<void> ejecutarAccion(Future<void> Function() accion) async {
@@ -13,6 +14,8 @@ class MenuHelpers {
       print('\nDato inválido: ${e.message}');
     } on FormatException catch (e) {
       print('\nFormato inválido: ${e.message}');
+    } on PonderacionException catch (e) {
+      print('\nRegla de ponderación incumplida: ${e.mensaje}');
     } on StateError catch (e) {
       print('\nOperación no completada: ${e.message}');
     } on SocketException {
