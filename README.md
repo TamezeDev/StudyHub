@@ -84,9 +84,9 @@ tamayo_ezequiel_study_hub/
    7. `supabase/datos_prueba_reto_extension.sql` — Carga de las 25 evaluaciones parciales del reto.
 
    *(Opcionales de comprobación, ejecutables tras el paso 3 o al finalizar: `supabase/verificacion.sql` y `supabase/consultas.sql`.)*
-4. Crear un archivo `.env` en la raíz a partir de `.env.example` con las credenciales de tu proyecto Supabase:
+4. Crear un archivo `.env` en la raíz con las credenciales de tu proyecto Supabase:
    ```env
-   SUPABASE_URL=[https://tu-proyecto.supabase.co](https://tu-proyecto.supabase.co)
+   SUPABASE_URL=https://tu-proyecto.supabase.com
    SUPABASE_ANON_KEY=tu_clave_anon_publica
    ```
    *(El archivo `.env` está excluido en `.gitignore` y nunca debe subirse al repositorio.)*
